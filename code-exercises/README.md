@@ -548,7 +548,7 @@ inclusive range.
 
 - Guard clauses reduce nesting.
 - Helper method prevents duplicated odd-checking logic.
-- the "initialization" part of a for loop is optional, still need a `;` for that portion however.
+- the "initialization" part of a for loop is optional, still need a `;` for that portion.
 - When trying to understand how to optimize my loop, I should look for 3 things:
   - Can I skip the Line
   - Am I looking at things I don't need to look at?
@@ -659,7 +659,7 @@ Implement a method that returns that sum of the even digits in the number. If th
 - Validation check at the top
 - Create a `int` variable named sum to hold the value of even digits
 - Created a for loop that loops until i (which holds the value of `number`) isn't 0
-- Check if the last digit in i is even
+- Check if the last digit in **i** is even
   - Add the digit to sum if true
 - Return the value of sum
 
@@ -667,7 +667,7 @@ Implement a method that returns that sum of the even digits in the number. If th
 
 - Could have used a while loop, but used a for loop since the `for` statement header creates a temporary variable that can be 
 mutated 
-- Initialized a varliable of type `int` called lastDigit that will hold the last digit in `i`
+- Initialized a variable of type `int` called lastDigit that will hold the last digit in `i`
   - In JShell you learn about initializing variables on th same line using `,` it works wonders here.
   - By creating `i` and `lastDigit` in the `for` statement header you created the variables you needed in the narrowest scope 
   possible.
@@ -747,7 +747,7 @@ Implement a method that takes three numbers between 10 - 1000 inclusively and de
 
 ## Problem Summary:
 
-Implement a method that prints all the factos of a given number. If the number is less than 1, print "Invalid Value".
+Implement a method that prints all the factors of a given number. If the number is less than 1, print "Invalid Value".
 
 ## Requirements:
 
@@ -761,11 +761,11 @@ Implement a method that prints all the factos of a given number. If the number i
 
 A factor of a number is an integer which divides that number wholly (i.e. without leaving a remainder).
 
-## Apprroach:
+## Approach:
 
-- Implemented Valdiation Check
+- Implemented Validation Check
 - Looped from starting 1 until the half of the number
-- If `number` can by evenly divisible by the loop number &rarr; print the number
+- If `number` can be evenly divisible by the loop number &rarr; print the number
 - Finally print the number
 
 ## Solution File
@@ -774,11 +774,11 @@ A factor of a number is an integer which divides that number wholly (i.e. withou
 
 ---
 
-# Coding Exercise 22: Derriving The Greatest Common Divisor (GCD) Efficiently
+# Coding Exercise 22: Deriving The Greatest Common Divisor (GCD) Efficiently
 
 ## Problem Summary:
 
-Implement a method that returns the greates common divisor between them. If either number is below 10 return 01.
+Implement a method that returns the greatest common divisor between them. If either number is below 10 return 01.
 
 ## Requirements:
 
@@ -798,7 +798,7 @@ The greatest common divisor is the largest positive integer that can fully divid
 ## Approach:
 
 - Implemented Validation Check
-- Initialized two variables of type `int` named smallestNum & largestNum respectively. These numberse will hold the smallest & largest number between the two
+- Initialized two variables of type `int` named smallestNum & largestNum respectively. These numbers will hold the smallest & largest number between the two
 - Created an early return `if` statement that checks if `largestNum` can be easily divided by `smallestNum`
   - If that's the case then `smallestNum` is the GCD and we can return early we other checks
 - Initialized a variable of type `int` named gcd that will hold the GCD
@@ -843,7 +843,7 @@ integers that fully divide the perfect number without leaving a remainder and ex
 
 ## Key Observations:
 
-- Assigned the value 1 to sum **sum**. This is because regardless of the number, 1 is always a factor.
+- Assigned the value 1 to **sum**. This is because regardless of the number, 1 is always a factor.
 - The Loop iterator starts at 2, because I already accounted for 1 by assigning the value 1 to **sum**.
 
 ## Solution File
@@ -852,7 +852,7 @@ integers that fully divide the perfect number without leaving a remainder and ex
 
 ---
 
-# Coding Exercise 24: Coverting Digits Into Words And Handling Edge Cases
+# Coding Exercise 24: Converting Digits Into Words And Handling Edge Cases
 
 ## Problem Summary:
 
@@ -995,16 +995,16 @@ Write a method named `printSquareStar` that generates a rectangular pattern of s
     **    **
     ********
 
-### Psudocode (Instructions)
+### Pseudocode (Instructions)
 1. Check if parameter is valid.
 2. Check if we are in the first or last `row`.
    * IF YES &rarr; print a `*`
-3. Checkif we are in the first or last `column`.
+3. Check if we are in the first or last `column`.
    * IF YES &rarr; print a `*`
 4. Check if `row` or `column` are the same.
    * IF YES &rarr; print a `*`
    * IF NO &rarr; print a `" "`
-5. Check if you the column you are in is `number - currentRow + 1`
+5. Check if you're the column you are in is `number - currentRow + 1`
 6. After the last column move to the next line
 
 ### Solution File
@@ -1015,7 +1015,7 @@ Write a method named `printSquareStar` that generates a rectangular pattern of s
 # Coding Exercise 28: Interactive Summation And Average Calculator From User Input
 
 ## Problem Summary
-Write a method named `inputThenPrintSumAndAverage` that reads reads `int` number's from the keyboard. When the input is not an 
+Write a method named `inputThenPrintSumAndAverage` that reads `int` number's from the keyboard. When the input is not an 
 `int`, print the message **SUM = XX AVG = YY**
 * **XX** = sum
 * **YY** = average
@@ -1026,7 +1026,7 @@ Write a method named `inputThenPrintSumAndAverage` that reads reads `int` number
 ### Rules & Constraints
 * **Validation**: If the parameter is not a `int` or a number at all, quit out of the method.
 * **Average Data Type**: The data type for `average` must be of type `long`.
-* **Sum Data Type**: The data typ e for `sum` must be of type `int`.
+* **Sum Data Type**: The data type for `sum` must be of type `int`.
 * **Early Invalid Input**: Users might exit early. Average and sum must both equal 0 in this instance.
 
 ### Examples
@@ -1053,7 +1053,7 @@ BEGIN `inputThenPrintSumAndAverage`:
 5. IF `loopCount` equals 0:
    * PRINT `SUM = 0 AVG = 0`
    * ELSE:
-     * SET `avg` to rounded up verison of `sum / loopCount`
+     * SET `avg` to rounded up version of `sum / loopCount`
      * PRINT `"SUM = " + sum + "AVG = " + avg`
 
 ### Solution File
@@ -1073,7 +1073,7 @@ Bob needs to calculate how many buckets is need to paint an area. Create **3** m
    though he had 0 buckets.
 3. `getBucketCount()`:
    * Bob sometimes doesn't know the width or height of the wall, but he knows the area. So, I must create a method that calculates 
-   how many buckts Bob needs to buy based on the area
+   how many buckets Bob needs to buy based on the area
 
 ### Parameters
 1. `getBucketCount`:
@@ -1092,13 +1092,13 @@ Bob needs to calculate how many buckets is need to paint an area. Create **3** m
 ## Rules & Constraints
 1. `getBucketCount`
    * **Validation**: If `width`, `height`, or `areaPerBucket` less than or equal to 0 **OR** `extraBucket` less than 0 &rarr; return **-1** to
-   indicate a invalid value
+   indicate an invalid value
    * **No Partial Buckets**: Bob can buy buckets half full so the buckets he needs to buy needs to be a whole number
 2. `getBucketCount`
-   * **Validation**: If `width`, `height`, or `areaPerBucket` less than or equal to 0 &rarr; return **-1** to indicate a invalid value
+   * **Validation**: If `width`, `height`, or `areaPerBucket` less than or equal to 0 &rarr; return **-1** to indicate an invalid value
    * **Zero Buckets**: This method should only be used if Bob has no buckets at home
 3. `getBucketCount`
-   * **Validation**: If `area` or `areaPerBucket` less than or equal to 0 &rarr; return **-1** to indicate a invalid value
+   * **Validation**: If `area` or `areaPerBucket` less than or equal to 0 &rarr; return **-1** to indicate an invalid value
    * **Only Area Is Known**: This method should only be used if Bob only knows the area
 
 ## Examples
@@ -1138,7 +1138,7 @@ BEGIN `getBucketCount`:
 
 ## Problem Summary
 Create a class named `SimpleCalculator` that has two fields: **firstNumber** and **secondNumber** of type `double`. You need to be able 
-to set and get the value from these fields. as well as create methods to perfrom addition, multiplication, subtraction, and division on 
+to set and get the value from these fields. as well as create methods to perform addition, multiplication, subtraction, and division on 
 them.
 
 ### Parameters
@@ -1152,16 +1152,16 @@ them.
 
 
 ### Example
-```text
+```Java
 SimpleCalculator calculator = new SimpleCalculator();
 calculator.setFirstNumber(5.0);
 calculator.setSecondNumber(4);
-System.out.println("add= " + calculator.getAdditionResult());
-System.out.println("subtract= " + calculator.getSubtractionResult());
+System.out.println("add = " + calculator.getAdditionResult());
+System.out.println("subtract = " + calculator.getSubtractionResult());
 calculator.setFirstNumber(5.25);
 calculator.setSecondNumber(0);
-System.out.println("multiply= " + calculator.getMultiplicationResult());
-System.out.println("divide= " + calculator.getDivisionResult());
+System.out.println("multiply = " + calculator.getMultiplicationResult());
+System.out.println("divide = " + calculator.getDivisionResult());
 ```
 Expected output:
 ````text
@@ -1231,3 +1231,122 @@ END MAIN
 
 ### Solution File
 `CodingExercise30.java`
+
+---
+
+# Coding Exercise 31: Sum Calculator Implementation
+
+## Problem Summary
+Create a class named `Person` that has 3 fields named **firstName**, **lastName**, and **age**. Then create a `isTeen()` that returns `true` or `false` if 
+age is within 12 and 20. This class needs to be able to print the full name using **firstName** and **lastName**.
+
+### Parameters
+* **firstName**: the first name of a person.
+* **lastName**: the last name of a person.
+* **age**: the age of a person
+
+### Rules & Constraints
+* **Encapsulation**: Access to the fields should not be `public`. Must create Getters and Setters for fields.
+* **Age Validation**: If **age** is less than 0 or greater than 100 &rarr; set age to 0.
+* **Print Full Name**: There are requirements on how the name should look based on what's passed.
+  * If both **firstName** and **lastName** are empty print an empty `String`
+  * If **lastName** is empty, print only **firstName**
+  * If **firstName** is empty, print only **lastName**
+  * Other print both **firstName** and **lastName**
+
+### Example
+````Java
+Person person = new Person();
+person.setFirstName("");   // firstName is set to empty string
+person.setLastName("");    // lastName is set to empty string
+person.setAge(10);
+System.out.println("fullName = " + person.getFullName());
+System.out.println("teen = " + person.isTeen());
+person.setFirstName("John");    // firstName is set to John
+person.setAge(18);
+System.out.println("fullName = " + person.getFullName());
+System.out.println("teen = " + person.isTeen());
+person.setLastName("Smith");    // lastName is set to Smith
+System.out.println("fullName = " + person.getFullName());
+````
+Expected Output:
+```` text
+fullName=
+teen= false
+fullName= John
+teen= true
+fullName= John Smith
+````
+
+### Pseudocode (Instructions)
+````text
+CLASS Person
+  DECLARE PRIVATE firstName
+  DECLARE PRIVATE lastName
+  DECLARE PRIVATE age
+
+  METHOD getFullName()
+    IF firstName AND lastName is EMPTY
+      RETURN ""
+    IF firstName is EMPTY
+      RETURN lastName
+    IF lastName is EMPTY
+      RETURN firstName
+    ELSE
+      RETURN firstName + lastName
+  END METHOD
+
+  METHOD isTeen()
+    IF age is less than 12 OR greater than 20
+      RETURN FALSE
+    ELSE 
+      RETURN TRUE
+  END METHOD
+
+  METHOD getFirstName()
+    RETURN firstName
+  END METHOD
+
+  METHOD setFirstName()
+    SET THIS.firstName to firstName
+  END METHOD
+
+  METHOD getLastName()
+    RETURN lastName
+  END METHOD
+
+  METHOD setLastName()
+    SET THIS.lastName to lastName
+  END METHOD
+
+  METHOD getAge()
+    RETURN age
+  END METHOD
+
+  METHOD setAge()
+    IF age is less than 0 OR greater than 100
+      RETURN THIS.age = 0
+    END IF
+    SET THIS.age to age
+  END METHOD
+END Person
+
+BEGIN Main
+  CREATE new Person object as person
+
+  CALL person.setFirstName("")
+  CALL person.setLastName("")
+  CALL person.setAge(10)
+  PRINT "fullName = " + CALL person.getFullName()
+  PRINT "teen = " + CALL person.isTeen()
+  CALL person.setFirstName("John")
+  CALL person.setAge(18)
+  PRINT "fullName = " + CALL person.getFullName()
+  PRINT "teen = " + CALL person.isTeen()
+  CALL person.setLastName("Smith")
+  PRINT "fullName = " + CALL person.getFullName()
+END Main
+````
+
+### Solution File
+`CodingExercise31.java`
