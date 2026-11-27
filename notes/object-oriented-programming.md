@@ -42,12 +42,16 @@ defined in the source code file and not in a code block of another **class**, **
 | `private` | no other **class** can access this member |
 
 Now If you make the members `private` you don't want the public to have easy access to them. However, there may come a time when you need to update these fields.
-That's what getters and setters are for
+That's what getters, setters, and constructors are for:
 * Getters: a method on a **class** that retrieves the value of the `private` field and returns it
 * Setters: a methods on a **class** that sets the value of a `private` field.
   * Use the keyword `this` to access the `private` fields on the class so that the program know what your trying to change.
-
-
+* Constructors: a special type of code block that has specific name and parameters (kinda like a method)
+  * Never include a `return` type
+  * Should use an appropriate access modifier to control who can make new objects
+  * Java already creates one if none is declared.
+  * Name has to be the same as the class.
+  * When constructor chaining, you must use the keyword `this`, and it must be the first line in the code block.
 ---
 
 ## Why is this important
@@ -112,7 +116,45 @@ public class Main {
     }
 }
 ```
+### 3. Using Constructor/Constructor Chaining To Create An Object
+```java
+public class Account {
+    private String accountNumber;
+    private double accountBalance;
+    private String customerName;
+    private String email;
+    private String phoneNumber;
 
+    public Account() {
+        // Using Constructor Chaining to pass values to the constructor below
+        this("56789", 2.50, "Default name",
+                "Default address", "Default phone");
+        System.out.println("Empty constructor called");
+    }
+
+    public Account(String accountNumber, double accountBalance, String customerName, String email,
+                   String phoneNumber) {
+        System.out.println("Account constructor with parameters called");
+        this.accountNumber = accountNumber;
+        this.accountBalance = accountBalance;
+        this.customerName = customerName;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+        Account bobsAccount = new Account("12345", 500.00, "Bob Brown", "myemail@bob.com", "(087) 123-4567");
+        Account account = new Account();
+        System.out.println("AccountNo: " +  bobsAccount.getAccountNumber() +
+                "; name " + bobsAccount.getCustomerName());
+        System.out.println("AccountNo: " +  account.getAccountNumber() +
+                "; name " + account.getCustomerName());
+    }
+}
+````
 ---
 
 ## Common Mistakes:

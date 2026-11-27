@@ -1240,12 +1240,12 @@ END MAIN
 Create a class named `Person` that has 3 fields named **firstName**, **lastName**, and **age**. Then create a `isTeen()` that returns `true` or `false` if 
 age is within 12 and 20. This class needs to be able to print the full name using **firstName** and **lastName**.
 
-### Parameters
+## Parameters
 * **firstName**: the first name of a person.
 * **lastName**: the last name of a person.
 * **age**: the age of a person
 
-### Rules & Constraints
+## Rules & Constraints
 * **Encapsulation**: Access to the fields should not be `public`. Must create Getters and Setters for fields.
 * **Age Validation**: If **age** is less than 0 or greater than 100 &rarr; set age to 0.
 * **Print Full Name**: There are requirements on how the name should look based on what's passed.
@@ -1254,7 +1254,7 @@ age is within 12 and 20. This class needs to be able to print the full name usin
   * If **firstName** is empty, print only **lastName**
   * Other print both **firstName** and **lastName**
 
-### Example
+## Example
 ````Java
 Person person = new Person();
 person.setFirstName("");   // firstName is set to empty string
@@ -1278,7 +1278,7 @@ teen= true
 fullName= John Smith
 ````
 
-### Pseudocode (Instructions)
+## Pseudocode (Instructions)
 ````text
 CLASS Person
   DECLARE PRIVATE firstName
@@ -1348,5 +1348,331 @@ BEGIN Main
 END Main
 ````
 
-### Solution File
+## Solution File
 `CodingExercise31.java`
+
+---
+
+# Coding Exercise 32: Sum Calculator Implementation
+
+## Problem Summary
+Create a class named `Wall` with two instance fields **width** and **height**. Create getters and setters. Then create a method named 
+`getArea()` to return the area of the wall.
+
+## Parameters
+* **width**: The width of the wall.
+* **height**: The height of the wall.
+
+## Rules & Constraints
+* **Validation**: If `width` is less than **0** set `width` to **0**, same with `height`.
+* **Encapsulation**: The fields shouldn't be easily accessible, the must be `private` with their own getters and setters.
+* **Constructors**: Need to create **2** constructors. a no-args constructor, and a constructor with `width` and `height` as parameters
+
+
+## Example
+```Java
+Wall wall = new Wall(5,4);
+System.out.println("area= " + wall.getArea());
+
+wall.setHeight(-1.5);
+System.out.println("width = " + wall.getWidth());
+System.out.println("height = " + wall.getHeight());
+System.out.println("area = " + wall.getArea())
+```
+Expected output:
+````text
+area = 20.0
+width = 5.0
+height = 0.0
+area = 0.0
+````
+
+
+### Pseudocode (Instructions)
+````text
+CLASS Wall
+  DECLARE PRIVATE width
+  DECLARE PRIVATE height
+
+  CONSTRUCTOR()
+    CALL THIS(0, 0)
+  END CONSTRUCTOR
+  
+  CONSTRUCTOR(width, height)
+    IF width LESS THAN 0
+      SET THIS.width to 0
+    ELSE
+      SET THIS.width to width
+    END IF
+    
+    IF height LESS THAN 0
+      SET THIS.height to 0
+    ELSE
+      SET THIS.height to height
+    END IF
+  END CONSTRUCTOR
+  
+  METHOD getArea()
+    RETURN width multiplied by height
+  END METHOD
+
+  METHOD getWidth()
+    RETURN width
+  END METHOD
+  
+  METHOD setWidth(width)
+    IF width LESS THAN 0
+      SET THIS.width to 0
+    ELSE
+      SET THIS.width to width
+    END IF
+  END METHOD
+  
+  METHOD getHeight()
+    RETURN height
+  END METHOD
+  
+  METHOD setHeight(height)
+    IF height LESS THAN 0
+      SET THIS.height to 0
+    ELSE
+      SET THIS.height to height
+  END METHOD
+END Wall
+
+CLASS Main
+  CREATE new Wall object as wall(5,4)
+  PRINT "area = " + CALL wall.getArea()
+  
+  CALL wall.setHeight(-1.5)
+  PRINT "width = " + CALL wall.getWidth()
+  PRINT "height = " + CALL wall.getHeight()
+  PRINT "area = " + CALL wall.getArea()
+END Main
+````
+
+### Solution File
+`CodingExercise32.java`
+
+---
+
+# Coding Exercise 33: Point Class and Distance Calculation
+
+## Problem Summary
+Create a class named `Point`. This class needs two fields `x` & `y` of type `int`. I need to create **2** constructors, getters and setters and **3** methods with the name `distance` to calculate the distance from certain points.
+  * First: `distance()` needs to calculate the distance from `x` & `y` from **(0,0)**
+  * Second: `distance(Point point)` needs to calculate the distance from this instance of point from another point object.
+  * Third: `distance(int x, int y)` needs to calculate the distance from the  parameters and this instance of **Point**
+
+## Parameters
+* `x`: the first point that we would need to find the distance from.
+* `y`: the second point that we would need to find the distance from.
+
+## Rules & Constraints
+* **Encapsulation**: The fields shouldn't be easily accessible, the must be `private` with their own getters and setters.
+* **Constructors**: Need to create **2** constructors. a no-args constructor, and a constructor with `x` and `y` as parameters
+* **Calculation**: The formula to calculate the distance is **d(A,B)=√ (xB − xA) * (xB - xA) + (yB − yA) * (yB - yA)**
+  * **xB** and **yB** refers to that **objects** `x` and `y` values
+* **Data Type**: Both parameters need to be of type `int`
+
+
+
+## Example
+```Java
+Point first = new Point(6,5);
+Point second = new Point(3,1);
+System.out.println("distance(0,0) = " + first.distance());
+System.out.println("distance(second) = " + first.distance(second));
+System.out.println("distance(2,2 )= " + first.distance(2,2));
+
+Point point = new Point();
+System.out.println("distance() = " + point.distance());
+```
+Expected output:
+````text
+distance(0,0) = 7.810249675906654
+distance(second) = 5.0
+distance(2,2) = 5.0
+distance() = 0.0
+````
+
+
+### Pseudocode (Instructions)
+````text
+CLASS Point
+  DECLARE PRIVATE x
+  DECLARE PRIVATE y
+
+  CONSTRUCTOR()
+    CALL THIS(0, 0)
+  END CONSTRUCTOR
+  
+  CONSTRUCTOR(x, y)
+    SET THIS.x to x
+    SET THIS.y to y
+  END CONSTRUCTOR
+  
+  METHOD distance()
+    RETURN CALL distance(0, 0)
+  END METHOD
+
+  METHOD distance(point)
+    RETURN √(x - CALL point.getX())^2 + (y - CALL point.getY())^2
+  END METHOD
+  
+  METHOD distance(x, y)
+    CREATE new Pont object as point(x,y)
+    RETURN CALL distance(point)
+  END METHOD
+  
+  METHOD getX()
+    RETURN x
+  END METHOD
+  
+  METHOD setX(x)
+    SET THIS.x to x
+  END METHOD
+  
+  METHOD getYt()
+    RETURN y
+  END METHOD
+  
+  METHOD setY(y)
+    SET THIS.y to y
+  END METHOD
+END Wall
+
+CLASS Main
+  CREATE new Point object as first(6,5)
+  CREATE new Point object as second(3,1)
+  PRINT "distance(0,0) = " + CALL first.distance()
+  PRINT "distance(second) = " + CALL first.distance(second)
+  PRINT "distance(2,2) = " + CALL first.distance(2,2)
+  
+  CREATE new Point object as point()
+  PRINT "distance() = " + CALL point.distance()
+END Main
+````
+
+### Solution File
+`CodingExercise33.java`
+
+---
+
+# Coding Exercise 33: Carpet Cost Calculator
+
+## Problem Summary
+We need to calculate the price of carpeting rectangular room. To do so create a **Floor** class with **2** fields named **width** and **length**. This 
+class will have **1** constructor with **width** and **length** as parameters. Create a method in this class named **getArea()** that returns the 
+area of the floor. Then, create a **Carpet** class with **1** field named **cost**. This class will only have **1** parameter. This class will have **1** 
+constructor with **cost** as a parameter.This class will just have the method **getCost()** which is used to return the **cost** value. Finally 
+create a **Calculator** class with **2** fields named **floor** and **carpet**. This class should only have **1** constructor, and **1** method named 
+**getTotalCost()** that calculates the total cost for covering the floor area with carpet and returns it.
+
+## Parameters
+1. `Floor` Class
+   * `width`: Represents the width of the floor.
+   * `length`: Represents the length of the floor.
+2. `Carpet` Class
+   * `cost`: Represents the cost of the carpet.
+3. `Calculator` Class
+   * `floor`: Represents floor area that needs to be covered
+   * `carpet`: Represents the cost for the carpet per square foot.
+
+## Rules & Constraints
+* **Encapsulation**: The fields shouldn't be easily accessible, the must be `private` with their own getters.
+* **Validation**: If `width`, `length`, or `cost` are less than 0, I need to set those fields to **0**.
+* **Calculation**: The formula to calculate the total cost is by multiplying the area of the floor (width times length) by the price per square meter of carpet
+* **Data Type**: These are the required data types for each field
+  * `width` and `length`: `double`
+  * `cost`: double
+  * `floor` and `carpet`: `Floor`, `Carpet` (I assume this means that I'm passing objects as instance fields)
+
+
+
+## Example
+```Java
+Carpet carpet = new Carpet(3.5);
+Floor floor = new Floor(2.75, 4.0);
+Calculator calculator = new Calculator(floor, carpet);
+System.out.println("total = " + calculator.getTotalCost());
+carpet = new Carpet(1.5);
+floor = new Floor(5.4, 4.5);
+calculator = new Calculator(floor, carpet);
+System.out.println("total= " + calculator.getTotalCost());
+```
+Expected output:
+````text
+total = 38.5
+total = 36.45
+````
+
+
+### Pseudocode (Instructions)
+````text
+CLASS Floor
+  DECLARE PRIVATE width
+  DECLARE PRIVATE length
+  
+  CONSTRUCTOR(width, length)
+    IF width is less than 0
+      SET THIS.width to 0
+    ELSE  IF length is less than 0
+      SET THIS.length to 0
+    ELSE
+      SET THIS.width to width
+      SET THIS.length to length
+    END IF
+  END CONSTRUCTOR
+  
+  METHOD getArea()
+    RETURN width * length
+  END METHOD
+END Floor
+
+CLASS Carpet
+  DECLARE PRIVATE cost
+  
+  CONSTRUCTOR(cost)
+    IF cost is less than 0
+      SET THIS.cost to 0
+    ELSE 
+      SET THIS.cost to cost
+    END IF
+  END CONSTRUCTOR
+  
+  METHOD getCost()
+    RETURN cost
+  END METHOD
+END Carpet
+
+CLASS Calculator
+  DECLARE PRIVATE floor
+  DECLARE PRIVATE carpet
+  
+  CONSTRCUTOR(floor, carpet)
+    SET THIS.floor to floor
+    SET THIS.carpet to carpet
+  END CONSTRUCTOR
+  
+  METHOD getTotalCost()
+    RETURN CALL floor.getArea() * CALL carpet.getCost()
+  END METHOD
+END Calculator
+
+CLASS Main
+CREATE Carpet carpet(3.5)
+CREATE Floor floor(2.75, 4.0)
+CREATE Calculator calculator(floor, carpet)
+PRINT "total = " + CALL calculator.getTotalCost()
+
+INITIALIZE carpet(1.5)
+INITIALIZE floor(5.4, 4.5)
+INITIALIZE calculator(floor, carpet)
+PRINT "total = " + CALL calculator.getTotalCost()
+END Main
+  
+````
+
+### Solution File
+`CodingExercise34.java`
