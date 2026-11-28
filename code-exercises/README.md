@@ -1676,3 +1676,108 @@ END Main
 
 ### Solution File
 `CodingExercise34.java`
+
+---
+
+# Coding Exercise 35: Complex Number Operations
+
+## Problem Summary
+Create a class with the name **ComplexNumber** that has **2** fields named **real** and **imaginary** of type `double`. Create **1** constructor with parameters **real** and **imaginnary** of type `double` as parameters. Then create the following methods:
+  * **getReal()**: Returns the value of **real**
+  * **getImaginary()**: Returns the value of **imaginary**
+  * **add()**: Has two parameters of **real** and **imaginary** of type `double`. It needs to add those parameters to the fields.
+  * Overloaded **add()**: An overloaded **add()** with **1** parameter of type **ComplexNumber**. It needs to add the complex number to the fields.
+  * **subtract()**: Has two parameters of **real** and **imaginary** of type `double`. It needs to subtract those parameters to the fields.
+  * Overloaded **subtract**: An overloaded **subtract()** with **1** parameter of type **ComplexNumber**. It needs to subtract the complex number to the fields.
+
+## Parameters
+* **real**: Represents the real number.
+* **imaginary**: Represents the imaginary number.
+* **ComplexNumber**: Represents another object created to add/subtract to the current object.
+
+## Rules & Constraints
+* **Encapsulation**: The fields shouldn't be easily accessible, the must be `private` with their own getters.
+* **Calculation**: The formula to calculate the complex number is: 
+  *  **To add or subtract two complex numbers, just add or subtract the corresponding real and imaginary parts. For instance, the sum of 5 + 3i and 4 + 2i is 9 + 5i. For another, the sum of 3 + i and –1 + 2i is 2 + 3i.**
+
+## Example
+```Java
+ComplexNumber one = new ComplexNumber(1.0, 1.0);
+ComplexNumber number = new ComplexNumber(2.5, -1.5);
+one.add(1,1);
+System.out.println("one.real = " + one.getReal());
+System.out.println("one.imaginary = " + one.getImaginary());
+one.subtract(number);
+System.out.println("one.real = " + one.getReal());
+System.out.println("one.imaginary = " + one.getImaginary());
+number.subtract(one);
+System.out.println("number.real = " + number.getReal());
+System.out.println("number.imaginary = " + number.getImaginary());
+```
+
+Expected output:
+````text
+one.real = 2.0
+one.imaginary = 2.0
+one.real = -0.5
+one.imaginary = 3.5
+number.real = 3.0
+number.imaginary = -5.0
+````
+
+
+### Pseudocode (Instructions)
+````text
+CLASS ComplexNumber
+  DECLARE PRIVATE real
+  DECLARE PRIVATE imaginary
+
+  CONTRUCTOR(real, imaginary)
+    SET THIS.real to real
+    SET THIS.imaginary to imaginary
+  END CONSTRUCTOR
+
+  METHOD add(complexNumber) 
+    RETURN CALL add(complexNumber.getReal(), complexNumber.getImaginary())
+  END METHOD
+  
+  METHOD subtract(complexNumber)
+    RETURN CALL subtract(complexNumber.getReal(), complexNumber.getImaginary())
+  END METHOD
+  
+  METHOD add(real, imaginary)
+    SET THIS.real to THIS.real + real
+    SET THIS.imaginary to THIS.imaginary + imaginary
+  END METHOD
+  
+  METHOD subtract(real, imaginary)
+    SET THIS.real to THIS.real - real
+    SET THIS.imaginary to THIS.imaginary - imaginary
+  END METHOD
+  
+  METHOD getReal()
+    RETURN real
+  END METHOD
+
+  METHOD getImaginary()
+    RETURN imaginary
+  END METHOD
+END ComplexNumber
+
+CLASS Main
+  CREATE new ComplexNumber as one(1.0, 1.0)
+  CREATE new ComplexNumber as number(2.5, -1.5)
+  CALL one.add(1,1)
+  PRINT "one.real = " + CALL one.getReal()
+  PRINT "one.imaginary = " + CALL one.getImaginary()
+  CALL one.subtract(number)
+  PRINT "one.real = " + CALL one.getReal()
+  PRINT "one.imaginary = " + CALL one.getImaginary()
+  CALL number.subtract(one)
+  PRINT "number.real = " + CALL number.getReal()
+  PRINT "number.imaginary = " + CALL number.getImaginary()
+END Main
+````
+
+### Solution File
+`CodingExercise35.java`
