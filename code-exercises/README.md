@@ -1898,3 +1898,138 @@ CLASS Cylinder EXTENDS Circle
     END METHOD
 END Cylinder
 ````
+
+---
+
+# Coding Exercise 37:  Cuboid Pool Area Calculation
+
+## Problem Summary:
+
+1. Write a class named **Rectangle** that has **2** field named **width** and **length** of type `double`. The class needs to have **1** 
+constructor with the parameters **width** and **length** of type `double` and it needs to initialize the field. In case **width** is **less 
+than 0**, set **width** to **0**. If **length** is **less than 0** set **length** to **0**. Write the following methods:
+   - **getWidth()**: **return** the value in the **width** field.
+   - **getLength()**: **return** the value in the **length** field.
+   - **getArea()**: **return** the calculated area
+
+2. Write a class named **Cuboid** that is a subclass of **Rectangle**. The class needs **1** field named **height** of type `double`. The 
+class needs to have **1** constructor with **3** parameters: **width**, **length**, and **height** of type `double`. It needs to call **super 
+constructor** and initialize the **height** field. In case **height** is **less than 0** set **height** to **0**. Then write the following methods:
+   - **getHeight()**: needs to **return** the value of the **height** field.
+   - **getVolume()**: needs to **return** the calculated volume.
+
+## Rules & Constraints:
+1. Set **width**, **length**, and **height** fields to 0 if the parameters passed is **less than 0**.
+2. Both **getWidth()**, **getLength()**, **getArea()**, **getHeight()**, **getVolume()** need to return a `double` data type.
+3. **Cuboid** is a **subclass** of **Rectangle**.
+4. **Cuboid** needs to call the **superclass** constructor.
+
+## Example:
+
+````java
+Rectangle rectangle = new Rectangle(5, 10);
+System.out.println("rectangle.width = " + rectangle.getWidth());
+System.out.println("rectangle.length = " + rectangle.getLength());
+System.out.println("rectangle.area = " + rectangle.getArea());
+Cuboid cuboid = new Cuboid(5,10,5);
+System.out.println("cuboid.width = " + cuboid.getWidth());
+System.out.println("cuboid.length = " + cuboid.getLength());
+System.out.println("cuboid.area = " + cuboid.getArea());
+System.out.println("cuboid.height = " + cuboid.getHeight());
+System.out.println("cuboid.volume = " + cuboid.getVolume());
+````
+
+### Expected Output
+````text
+rectangle.width = 5.0
+rectangle.length = 10.0
+rectangle.area = 50.0
+cuboid.width = 5.0
+cuboid.length = 10.0
+cuboid.area = 50.0
+cuboid.height = 5.0
+cuboid.volume = 250.0
+````
+
+## Step-by-Step:
+1. Create **Rectangle** Class
+    - Set up a field named **length**
+    - Set up a field named **width**
+    - Create a constructor with **length** and **width** as parameters
+      - Check if **length** is less than 0 
+        - if yes assign 0 to the field, if no then assign the parameter
+      - Check if **width** is less than 0
+        - if yes assign 0 to the field, if no then assign the parameter
+    - Create `getWidth()`
+      - return the value in the **width** field
+    - Create `getLenth()`
+      - return the value in the **length** field
+    - Create `getArea()`
+      - Calculate the area by using the formula: **(width * height)**
+      - Return the result
+      
+
+2. Create a child of **Rectangle** named **Cuboid**
+    - Set up a field named **height**
+    - Create a constructor with **length**, **width**, **height** as parameters
+      - Call the parent constructor with `super()`
+        - Pass **length** and **width** into `super()`
+      - Check if **height** is less than 0
+        - if yes assign 0 to the field, if no then assign the parameter
+    - Create `getHeight()`
+      - return the value in the **height** field
+    - Create `getVolume`
+      - Calculate the volume using the formula: **area * height**
+      - Return the result
+
+### Pseudocode
+````text
+CLASS Rectangle
+    PRIVATE width
+    PRIVATE length
+
+    CONSTRUCTOR(DOUBLE width, DOUBLE length)
+        IF width < 0
+          SET THIS.width to 0
+        ELSE
+          SET THIS.width to width
+        
+        IF height < 0
+            SET THIS.height to 0
+        ELSE
+            SET THIS.height to height
+    END CONSTRUCTOR
+
+    METHOD getWidth()
+        RETURN width
+    END METHOD
+    
+    METHOD getLength()
+        RETURN height
+    END METHOD
+
+    METHOD getArea()
+        RETURN width * length
+    END METHOD
+END Rectangle
+
+CLASS Cuboid EXTENDS Rectangle
+    PRIVATE height
+
+    CONSTRUCTOR(DOUBLE width, DOUBLE length, DOUBLE height)
+        SUPER(width, length)
+        IF height < 0
+            SET THIS.height to 0
+        ELSE
+            SET THIS.height to height
+    END CONSTRUCTOR
+
+    METHOD getHeight()
+        RETURN height
+    END METHOD
+
+    METHOD getVolume()
+        RETURN CALL SUPER.getArea() * height
+    END METHOD
+END Cuboid
+````
