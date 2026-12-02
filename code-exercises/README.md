@@ -1726,13 +1726,13 @@ number.imaginary = -5.0
 ````
 
 
-### Pseudocode (Instructions)
+### Pseudocode
 ````text
 CLASS ComplexNumber
   DECLARE PRIVATE real
   DECLARE PRIVATE imaginary
 
-  CONTRUCTOR(real, imaginary)
+  CONSTRUCTOR(real, imaginary)
     SET THIS.real to real
     SET THIS.imaginary to imaginary
   END CONSTRUCTOR
@@ -1781,3 +1781,120 @@ END Main
 
 ### Solution File
 `CodingExercise35.java`
+
+---
+
+# Coding Exercise 36:  Cylinder Class with Circle Inheritance
+
+## Problem Summary:
+
+1. Write a class named **Circle** that has **1** field named **radius** of type `double`. The class needs to have **1** constructor with 
+the parameter **radius** of type `double` and it needs to initialize the field. In case **radius** is **less than 0**, set **radius** to **0**. Write the 
+following methods:
+   - **getRadius()**: **return** the value of **radius**
+   - **getArea()**: **return** the calculated area **(radius * radius * PI)**
+   
+
+2. Write a class named **Cylinder** that is a subclass of **Circle**. The class needs **1** field named **height** of type `double`.
+The class needs to have **1** constructor with **2** parameters: **radius** and **height** of type `double`. It needs to call **super constructor** and
+initialize **height**. In case **height** is **less than 0** set **height** to **0**. Then write the following methods:
+   - **getHeight()**: needs to **return** the value of **height**
+   - **getVolume()**: needs to **return** the calculated volume.
+
+## Rules & Constraints:
+1. Set **radius** to 0 if the parameter passed is **less than 0**.
+2. Both **getRadius()** and **getArea()** need to return a `double` data type.
+3. **Cylinder** is a **subclass** of **Circle**.
+4. Set **height** to 0 if the parameter passed is **less than 0**.
+5. Need to call the **superclass** constructor.
+
+## Example:
+
+````java
+Circle circle = new Circle(3.75);
+System.out.println("circle.radius= " + circle.getRadius());
+System.out.println("circle.area= " + circle.getArea());
+Cylinder cylinder = new Cylinder(5.55, 7.25);
+System.out.println("cylinder.radius= " + cylinder.getRadius());
+System.out.println("cylinder.height= " + cylinder.getHeight());
+System.out.println("cylinder.area= " + cylinder.getArea());
+System.out.println("cylinder.volume= " + cylinder.getVolume());
+````
+
+### Expected Output
+````text
+circle.radius= 3.75
+circle.area= 44.178646691106465
+cylinder.radius= 5.55
+cylinder.height= 7.25
+cylinder.area= 96.76890771219959
+cylinder.volume= 701.574580913447
+````
+
+## Step-by-Step:
+1. Create **Circle** Class
+    - Set up a field named **radius**
+    - Create a constructor with **radius** as a parameter
+      - Check if the parameter is less than 0 
+        - if yes assign 0 to the field, if no then assign the parameter
+    - Create `getRadius()`
+      - return the value in the field
+    - Create `getArea()`
+      - Calculate the area by using the formula: **(radius * radius * PI)**
+      - Return the result
+      
+
+2. Create a child of **Circle** named **Cylinder**
+    - Set up a field named **height**
+    - Create a constructor with **radius** and **height** as a parameter
+      - Call the parent constructor with `super()`
+        - Pass the **radius** parameter into `super()`
+      - Check if **height** is less than 0
+        - if yes assign 0 to the field, if no then assign the parameter
+    - Create `getHeight()`
+      - return the value in the **height** field
+    - Create `getVolume`
+      - Calculate the volume using the formula: **area * height**
+      - Return the result
+
+### Pseudocode
+````text
+CLASS Circle
+    PROTECTED radius
+
+    CONSTRUCTOR(DOUBLE radius)
+        IF radius < 0
+          SET THIS.radius to 0
+        ELSE
+          SET THIS.radius to radius
+    END CONSTRUCTOR
+
+    METHOD getRadius()
+        RETURN radius
+    END METHOD
+
+    METHOD getArea()
+        RETURN radius * radius * MATH.PI()
+    END METHOD
+END Circle
+
+CLASS Cylinder EXTENDS Circle
+    PRIVATE height
+
+    CONSTRUCTOR(DOUBLE radius, DOUBLE height)
+        SUPER(radius)
+        IF height < 0
+            SET THIS.height to 0
+        ELSE
+            SET THIS.height to height
+    END CONSTRUCTOR
+
+    METHOD getHeight()
+        RETURN height
+    END METHOD
+
+    METHOD getVolume()
+        RETURN CALL SUPER.getArea() * height
+    END METHOD
+END Cylinder
+````
